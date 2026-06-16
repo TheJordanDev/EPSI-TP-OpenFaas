@@ -1,0 +1,72 @@
+version: 1.0
+provider:
+  name: openfaas
+  gateway: http://127.0.0.1:8080
+functions:
+  hello-world:
+    lang: python3-http
+    handler: ./hello-world
+    image: thejordandev/hello-world:latest
+    labels:
+      com.openfaas.scale.min: "1"
+      com.openfaas.scale.max: "5"
+
+  bonjour-prenom:
+    lang: python3-http
+    handler: ./bonjour-prenom
+    image: thejordandev/bonjour-prenom:latest
+
+  env-secret-demo:
+    lang: python3-http
+    handler: ./env-secret-demo
+    image: thejordandev/env-secret-demo:latest
+    environment:
+      APP_ENV: prod
+    secrets:
+      - api-key
+  convertisseur-devise:
+    lang: python3-http
+    handler: ./convertisseur-devise
+    image: thejordandev/convertisseur-devise:latest
+
+  validation:
+    lang: python3-http
+    handler: ./validation
+    image: thejordandev/validation:latest
+
+  transformation:
+    lang: python3-http
+    handler: ./transformation
+    image: thejordandev/transformation:latest
+
+  stockage:
+    lang: python3-http
+    handler: ./stockage
+    image: thejordandev/stockage:latest
+
+  validation-cmd:
+    lang: python3-http
+    handler: ./validation-cmd
+    image: thejordandev/validation-cmd:latest
+    labels:
+      com.openfaas.scale.min: "1"
+      com.openfaas.scale.max: "5"
+
+  calcul-tva:
+    lang: python3-http
+    handler: ./calcul-tva
+    image: thejordandev/calcul-tva:latest
+    environment:
+      TVA_RATE: "0.20"
+
+  enregistrement-cmd:
+    lang: python3-http
+    handler: ./enregistrement-cmd
+    image: thejordandev/enregistrement-cmd:latest
+
+  notification:
+    lang: python3-http
+    handler: ./notification
+    image: thejordandev/notification:latest
+    secrets:
+      - api-key
